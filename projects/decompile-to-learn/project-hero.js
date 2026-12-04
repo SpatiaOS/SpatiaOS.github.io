@@ -1,3 +1,5 @@
+import {loadVideoSource, retryVideoSource} from './video-source.js?v=20261204-web-v1';
+
 // The visible film and one prepared successor use two bounded video slots.
 const $=s=>document.querySelector(s),stage=$('#hero-viewport'),frame=$('.cinema-frame');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,7 +39,7 @@ function loadSlot(slot,index,retry=false){
  slot.version++;slot.index=index;slot.decoded=false;video.pause();video.loop=false;
  video.dataset.scene=scene.id;video.dataset.fit=scene.fit||'cover';
  video.dataset.bufferReady='false';video.poster=scene.poster;video.preload='auto';
- video.src=scene.video;video.load();
+ loadVideoSource(video,scene.video);video.load();
 }
 function unloadSlot(slot){
  if(slot===active||pending?.slot===slot)return;
@@ -178,6 +180,12 @@ slots.forEach(slot=>{
  video.addEventListener('ended',()=>{if(slot===active)advance();});
  video.addEventListener('error',()=>{
   slot.decoded=false;video.dataset.bufferReady='false';
+  if(retryVideoSource(video)){
+   slot.version++;
+   if(pending?.slot===slot){cancelReveal(pending);pending.starting=false;pending.revealing=false;}
+   if(slot===active||pending?.slot===slot){failed=blocked=false;syncPlayback();}
+   return;
+  }
   if(slot!==active&&pending?.slot!==slot)return;
   failed=true;slots.forEach(item=>item.el.pause());cancelReveal(pending);
   stage.setAttribute('aria-busy','false');$('#scene-loading').hidden=false;updateControls();

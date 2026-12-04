@@ -1,4 +1,5 @@
-'use strict';
+import {loadVideoSource, retryVideoSource} from './video-source.js?v=20261204-web-v1';
+
 (() => {
   const root = document.querySelector('#showcase-gallery');
   if (!root) return;
@@ -43,15 +44,29 @@
     video.poster = item.pair.render.src; dialogVideo = video; fullImage.before(video);
     navigation.hidden = false; position.textContent = (index + 1) + ' / ' + items.length;
     previous.disabled = index === 0; next.disabled = index === items.length - 1;
-    originalLink.href = item.video.src; originalLink.textContent = 'Open video';
+    originalLink.href = item.video.src; originalLink.textContent = 'Original video';
     dialog.dataset.galleryId = item.id;
     const wasOpen = dialog.open;
     if (!wasOpen) dialog.showModal();
     // Only an explicit card or viewer-navigation action attaches a video URL.
     const generation = viewerGeneration;
-    video.src = item.video.src; video.load();
+    let wantsPlayback = true;
+    video.addEventListener('play', () => { wantsPlayback = true; });
+    video.addEventListener('pause', () => {
+      // A media failure can pause the element without changing the user's intent.
+      if (!video.error) wantsPlayback = false;
+    });
+    video.addEventListener('error', () => {
+      const resume = wantsPlayback && !document.hidden;
+      if (generation !== viewerGeneration || !dialog.open || !retryVideoSource(video)) return;
+      if (!resume) return;
+      video.play().then(() => {
+        if (generation !== viewerGeneration || !dialog.open || document.hidden || !wantsPlayback) video.pause();
+      }).catch(() => { /* Native playback controls remain available. */ });
+    });
+    loadVideoSource(video, item.video.src); video.load();
     video.play().then(() => {
-      if (generation !== viewerGeneration || !dialog.open) video.pause();
+      if (generation !== viewerGeneration || !dialog.open || document.hidden || !wantsPlayback) video.pause();
     }).catch(() => { /* Native playback controls remain available. */ });
     if (!wasOpen) document.querySelector('#close-dialog').focus();
   }
