@@ -1,4 +1,5 @@
-import {loadVideoSource, retryVideoSource} from './video-source.js?v=20261204-web-v1';
+import {loadVideoSource, retryVideoSource} from './video-source.js?v=20261204-web-v2';
+import {prepareCardPreview, loadCardPreview} from './image-previews.js?v=20261204-previews';
 
 (() => {
   const root = document.querySelector('#showcase-gallery');
@@ -98,25 +99,25 @@ import {loadVideoSource, retryVideoSource} from './video-source.js?v=20261204-we
     }
     activeIndex = -1; navigation.hidden = true; delete dialog.dataset.galleryId;
   });
-  function imageFor(asset, description) {
+  function imageFor(asset, description, frameRatio, fit) {
     const image = document.createElement('img');
-    image.dataset.src = asset.src; image.width = asset.width; image.height = asset.height;
+    image.width = asset.width; image.height = asset.height;
     image.alt = description; image.decoding = 'async';
+    prepareCardPreview(image, asset, frameRatio, fit);
     return image;
   }
-  function loadCard(card) {
-    for (const image of card.querySelectorAll('img[data-src]')) {
-      image.src = image.dataset.src;
-      delete image.dataset.src;
-    }
+  function loadCard(card, frameWidth = card.querySelector('.gallery-pair').clientWidth) {
+    for (const image of card.querySelectorAll('img')) loadCardPreview(image, frameWidth);
   }
-  function staticPair(item) {
+  function staticPair(item, groupId) {
     const pair = document.createElement('span'); pair.className = 'gallery-pair';
     if (item.pair.render.height > item.pair.render.width) pair.dataset.fit = 'contain';
+    const frameRatio = groupId === 'objects' ? 1 : 16 / 9;
+    const fit = groupId === 'objects' || pair.dataset.fit === 'contain' ? 'contain' : 'cover';
     [['wireframe', item.pair.wireframe.label || 'Wireframe'], ['render', 'Render']].forEach(([key, label]) => {
       const view = document.createElement('span'); view.className = 'gallery-pair-view'; view.dataset.view = key;
       const name = document.createElement('span'); name.className = 'gallery-pair-label'; name.textContent = label;
-      view.append(name, imageFor(item.pair[key], item.title + ', ' + label.toLowerCase() + ' view')); pair.append(view);
+      view.append(name, imageFor(item.pair[key], item.title + ', ' + label.toLowerCase() + ' view', frameRatio, fit)); pair.append(view);
     });
     return pair;
   }
@@ -164,7 +165,7 @@ import {loadVideoSource, retryVideoSource} from './video-source.js?v=20261204-we
         if (nearViewport) {
           // Prepare both views for visible cards and one neighbor. Full-size
           // offscreen pairs otherwise compete with the selected video.
-          for (let index = Math.max(0, firstIndex - 1); index <= Math.min(cards.length - 1, lastIndex + 1); index++) loadCard(cards[index]);
+          for (let index = Math.max(0, firstIndex - 1); index <= Math.min(cards.length - 1, lastIndex + 1); index++) loadCard(cards[index], cardWidth - 2);
         }
       }
       back.disabled = left <= 2; forward.disabled = left >= maxScroll - 2;
@@ -176,7 +177,7 @@ import {loadVideoSource, retryVideoSource} from './video-source.js?v=20261204-we
     }
     function scrollToCard(index) {
       index = Math.max(0, Math.min(cards.length - 1, index));
-      loadCard(cards[index]);
+      loadCard(cards[index], cardWidth - 2);
       track.scrollTo({left: index * step, behavior: reducedMotion.matches ? 'auto' : 'smooth'});
     }
     function move(direction) {
@@ -218,7 +219,7 @@ import {loadVideoSource, retryVideoSource} from './video-source.js?v=20261204-we
         button.addEventListener('focus', () => loadCard(card), {once: true});
         // A pointer click must not leave the render selected after the viewer closes.
         button.addEventListener('pointerdown', () => { button.dataset.pointerFocus = 'true'; });
-        button.setAttribute('aria-label', 'Play video: ' + item.title); button.append(staticPair(item));
+        button.setAttribute('aria-label', 'Play video: ' + item.title); button.append(staticPair(item, group.id));
         const footer = document.createElement('span'); footer.className = 'gallery-card-footer';
         const title = document.createElement('span'); title.className = 'gallery-card-title'; title.textContent = item.title;
         const play = document.createElement('span'); play.className = 'gallery-play-label'; play.textContent = 'Play video';

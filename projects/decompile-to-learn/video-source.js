@@ -1,7 +1,9 @@
-// Smaller playback copies keep the source dimensions, frame rate and duration.
-// The original Release files remain available and are retried on media errors.
+// Lightweight playback copies preserve framing and duration, with lower
+// resolution/frame rate where needed. Original files remain available separately.
 const releasePrefix = 'https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/';
 const optimized = new Set([
+  'assets--dynamic-demos--domino-chain-reaction--output.mp4',
+  'assets--dynamic-demos--water-pouring-into-a-glass--output.mp4',
   'assets--gallery-path-1024-20261202--dynamic-01.mp4',
   'assets--gallery-path-1024-20261202--dynamic-03.mp4',
   'assets--gallery-path-1024-20261202--dynamic-04.mp4',
@@ -44,7 +46,7 @@ const sources = new WeakMap();
 
 export function loadVideoSource(video, original) {
   const filename = original.startsWith(releasePrefix) ? original.slice(releasePrefix.length) : '';
-  const preferred = optimized.has(filename) ? releasePrefix + 'web-v1--' + filename : original;
+  const preferred = optimized.has(filename) ? releasePrefix + 'web-v2--' + filename : original;
   sources.set(video, {original, preferred, retried: false});
   video.src = preferred;
 }
