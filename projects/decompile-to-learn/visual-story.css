@@ -1,0 +1,59 @@
+/* Shared zero-based charts: neutral comparison bars and mint highlights. */
+#skill-score-chart,#benchmark-chart,#ablation-chart{min-width:0;max-width:100%}
+.visual-chart{padding:28px;border:1px solid #2b3945;background:#101923;border-radius:18px;--chart-grid:#293744;--chart-muted:#9eafbd;--chart-text:#d9e3eb;--chart-bar:#8797a7;--chart-highlight:#6bd9bb;font-variant-numeric:tabular-nums;--chart-label:220px;--chart-value:64px;--chart-gap:20px}
+.visual-chart .visual-bar-row{display:grid;grid-template-columns:var(--chart-label) minmax(0,1fr) var(--chart-value);gap:var(--chart-gap);align-items:center;min-width:0;margin:16px 0;font-size:16px;line-height:1.5}
+.visual-bar-label{color:var(--chart-text);overflow-wrap:anywhere;min-width:0}
+.visual-bar-track{display:block;position:relative;height:22px;min-width:0;background:linear-gradient(to right,transparent calc(100% - 1px),var(--chart-grid) 0) 0 0/25% 100%;border-left:1px solid #52616e;border-right:1px solid #52616e}
+.visual-bar-fill{display:block;height:100%;background:var(--chart-bar);border-radius:0 5px 5px 0;position:relative}
+.visual-bar-row.is-accent .visual-bar-fill{background:var(--chart-highlight)}
+.visual-bar-row.is-accent .visual-bar-label{color:#a4ebd7;font-weight:600}
+.visual-bar-value{text-align:right;font:500 16px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--chart-text);font-variant-numeric:tabular-nums}
+.visual-bar-row.is-accent .visual-bar-value{color:#95e7cf;font-weight:700}
+.visual-axis{display:grid;grid-template-columns:var(--chart-label) minmax(0,1fr) var(--chart-value);gap:var(--chart-gap);align-items:start;margin-top:20px;padding-top:14px;border-top:1px solid #25333f;font-size:14px;color:var(--chart-muted);line-height:1.5}
+.visual-axis-label{color:var(--chart-muted)}
+.visual-axis-ticks{display:flex;justify-content:space-between;position:relative;gap:0;font-variant-numeric:tabular-nums}
+.visual-axis-ticks span:not(:first-child):not(:last-child){transform:translateX(-1px)}
+.visual-axis-unit{text-align:right}
+.skill-visual-chart{--chart-label:110px}
+.skill-visual-group{border-bottom:1px solid #2b3945;padding:0 0 26px;margin-bottom:26px}
+.skill-visual-group:nth-last-child(2){border-bottom:0;margin-bottom:0;padding-bottom:0}
+.skill-visual-heading{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:18px}
+.skill-visual-identity{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.skill-visual-heading h3{color:#f2f5f8;font-size:19px;line-height:1.45;letter-spacing:-.01em}
+.skill-visual-identity>span{font-size:14px;color:var(--chart-muted)}
+.skill-visual-gain{font-size:14px;line-height:1.5;color:#95e7cf;font-weight:650;white-space:nowrap;padding:5px 11px;border:1px solid #34564f;border-radius:8px;background:#17332f;font-variant-numeric:tabular-nums}
+.skill-visual-chart .visual-bar-row{margin:10px 0}
+.skill-visual-chart .visual-bar-track{height:20px}
+.skill-visual-chart .visual-bar-label{font-size:14px}
+.benchmark-visual-chart{margin:24px 0 28px}
+.ablation-visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:26px 0 32px}
+.ablation-visual-chart{--chart-label:0px;--chart-gap:14px;padding:25px}
+.ablation-visual-chart h4{color:#f2f5f8;font-size:18px;font-weight:600;line-height:1.5;margin:0 0 22px}
+.ablation-visual-chart .visual-bar-row{grid-template-columns:minmax(0,1fr) var(--chart-value);gap:8px 14px;margin:18px 0}
+.ablation-visual-chart .visual-bar-label{grid-column:1/-1;font-size:14px}
+.ablation-visual-chart .visual-axis{grid-template-columns:minmax(0,1fr) var(--chart-value);gap:8px 14px}
+.ablation-visual-chart .visual-axis-label{grid-column:1/-1}
+.visual-data-note{font-size:16px;color:var(--muted)}
+@media(max-width:1050px){.visual-chart{--chart-label:190px;--chart-gap:16px}.skill-visual-chart{--chart-label:105px}.ablation-visual-chart{--chart-label:0px;--chart-gap:14px;padding:22px}}
+@media(max-width:760px){
+ .visual-chart{padding:20px 16px;--chart-gap:12px;--chart-value:55px;--chart-label:0px;border-radius:12px}
+ .visual-chart .visual-bar-row{grid-template-columns:minmax(0,1fr) var(--chart-value);gap:7px var(--chart-gap);margin:18px 0}
+ .visual-bar-label{grid-column:1/-1;font-size:14px}
+ .visual-bar-value{font-size:15px}
+ .visual-bar-track{height:24px}
+ .visual-axis{grid-template-columns:minmax(0,1fr) var(--chart-value);gap:6px var(--chart-gap);margin-top:15px}
+ .visual-axis-label{grid-column:1/-1}
+ .skill-visual-heading{align-items:flex-start;gap:10px;margin-bottom:14px}
+ .skill-visual-identity{display:block;min-width:0}
+ .skill-visual-heading h3{font-size:17px}
+ .skill-visual-identity>span{display:block;font-size:14px;margin-top:4px}
+ .skill-visual-gain{font-size:13px;padding:5px 8px;white-space:nowrap;max-width:none;text-align:center;flex:none}
+ .skill-visual-group{padding-bottom:20px;margin-bottom:21px}
+ .skill-visual-chart .visual-bar-row{margin:10px 0;gap:5px 12px}
+ .skill-visual-chart .visual-bar-track{height:21px}
+ .ablation-visual-grid{grid-template-columns:1fr;gap:16px}
+ .ablation-visual-chart .visual-bar-row{margin:16px 0}
+ .ablation-visual-chart h4{font-size:18px;margin-bottom:18px}
+}
+
+@media(min-width:761px){.ablation-visual-chart{display:flex;flex-direction:column}.ablation-visual-chart .visual-bar-row{margin:0 0 18px}.ablation-visual-chart .visual-axis{margin-top:auto}}

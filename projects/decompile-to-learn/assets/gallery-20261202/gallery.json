@@ -1,0 +1,502 @@
+{
+  "groups": [
+    {
+      "id": "scenes",
+      "title": "Scenes",
+      "items": [
+        {
+          "id": "scene-01",
+          "title": "Kitchen island",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-01.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-01-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-02",
+          "title": "Kitchen",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-02.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-02-poster.webp",
+            "width": 2500,
+            "height": 1080,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-03",
+          "title": "Dining room",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-03.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-03-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-04",
+          "title": "Interior",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-04.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-04-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-05",
+          "title": "Elevator",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-05.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-05-poster.webp",
+            "width": 1920,
+            "height": 1080,
+            "duration": 8.04,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-06",
+          "title": "Laundry room",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-06.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-06-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-07",
+          "title": "Shop",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-07.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-07-poster.webp",
+            "width": 1920,
+            "height": 1080,
+            "duration": 8.04,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-08",
+          "title": "Classroom",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-08.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-08-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-09",
+          "title": "Shrine gate",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-09.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-09-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-10",
+          "title": "Garden",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-10.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-10-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-11",
+          "title": "Street",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-11.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-11-poster.webp",
+            "width": 1920,
+            "height": 1080,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-12",
+          "title": "Off-road vehicle",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-12.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-12-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-13",
+          "title": "Car",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-13.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-13-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-14",
+          "title": "Flooded room",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-14.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-14-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "scene-15",
+          "title": "Subway platform",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--scene-15.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-15-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        }
+      ]
+    },
+    {
+      "id": "objects",
+      "title": "Objects",
+      "items": [
+        {
+          "id": "object-01",
+          "title": "Chandelier",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--object-01.mp4",
+            "poster": "assets/gallery-path-1024-20261202/object-01-poster.webp",
+            "width": 1280,
+            "height": 1280,
+            "duration": 10.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "object-02",
+          "title": "Camera",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--object-02.mp4",
+            "poster": "assets/gallery-path-1024-20261202/object-02-poster.webp",
+            "width": 1280,
+            "height": 1280,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "object-03",
+          "title": "Sewing machine",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--object-03.mp4",
+            "poster": "assets/gallery-path-1024-20261202/object-03-poster.webp",
+            "width": 1280,
+            "height": 1280,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "object-04",
+          "title": "Sports car",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--object-04.mp4",
+            "poster": "assets/gallery-path-1024-20261202/object-04-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "object-05",
+          "title": "Sandals",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--object-05.mp4",
+            "poster": "assets/gallery-path-1024-20261202/object-05-poster.webp",
+            "width": 1280,
+            "height": 1280,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "object-06",
+          "title": "Hourglass",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--object-06.mp4",
+            "poster": "assets/gallery-path-1024-20261202/object-06-poster.webp",
+            "width": 1280,
+            "height": 1280,
+            "duration": 10.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "object-07",
+          "title": "Bicycle",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--object-07.mp4",
+            "poster": "assets/gallery-path-1024-20261202/object-07-poster.webp",
+            "width": 1280,
+            "height": 1280,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "object-08",
+          "title": "Desk",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--object-08.mp4",
+            "poster": "assets/gallery-path-1024-20261202/object-08-poster.webp",
+            "width": 1280,
+            "height": 1280,
+            "duration": 10.0,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "object-09",
+          "title": "Balance scale",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--object-09.mp4",
+            "poster": "assets/gallery-path-1024-20261202/object-09-poster.webp",
+            "width": 1280,
+            "height": 1280,
+            "duration": 6.0,
+            "playback": "once"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dynamics",
+      "title": "Dynamic sequences",
+      "items": [
+        {
+          "id": "dynamic-03",
+          "title": "Bottle fracture",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--dynamic-03.mp4",
+            "poster": "assets/gallery-path-1024-20261202/dynamic-03-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 15.0,
+            "playback": "loop"
+          }
+        },
+        {
+          "id": "dynamic-04",
+          "title": "Falling coins",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--dynamic-04.mp4",
+            "poster": "assets/gallery-path-1024-20261202/dynamic-04-poster.webp",
+            "width": 960,
+            "height": 540,
+            "duration": 8.04,
+            "playback": "loop"
+          }
+        },
+        {
+          "id": "dynamic-05",
+          "title": "Dye dispersion",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--dynamic-05.mp4",
+            "poster": "assets/gallery-path-1024-20261202/dynamic-05-poster.webp",
+            "width": 640,
+            "height": 360,
+            "duration": 12.04,
+            "playback": "loop"
+          }
+        },
+        {
+          "id": "dynamic-06",
+          "title": "Car on a wet street",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--dynamic-06.mp4",
+            "poster": "assets/gallery-path-1024-20261202/dynamic-06-poster.webp",
+            "width": 1920,
+            "height": 1080,
+            "duration": 2.0,
+            "playback": "loop"
+          }
+        },
+        {
+          "id": "dynamic-07",
+          "title": "Balloon recovery",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--dynamic-07.mp4",
+            "poster": "assets/gallery-path-1024-20261202/dynamic-07-poster.webp",
+            "width": 1280,
+            "height": 720,
+            "duration": 15.04,
+            "playback": "loop"
+          }
+        },
+        {
+          "id": "dynamic-dominoes",
+          "title": "Dominoes",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--dynamic-demos--domino-chain-reaction--output.mp4",
+            "poster": "assets/dynamic-demos/domino-chain-reaction/output-poster.jpg",
+            "width": 960,
+            "height": 540,
+            "duration": 9.791667,
+            "playback": "loop"
+          }
+        },
+        {
+          "id": "dynamic-basketball",
+          "title": "Basketball",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--tours--basketball-landscape-574ebb847f18e29c.mp4",
+            "poster": "assets/tours/basketball-landscape-81e351fd439d9e6a.webp",
+            "width": 1920,
+            "height": 1080,
+            "duration": 6.52,
+            "playback": "loop"
+          }
+        },
+        {
+          "id": "dynamic-pouring-water",
+          "title": "Pouring water",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--dynamic-demos--water-pouring-into-a-glass--output.mp4",
+            "poster": "assets/gallery-wireframe-20261204/dynamic-pouring-water-render.webp",
+            "width": 960,
+            "height": 1706,
+            "duration": 9.875,
+            "playback": "loop"
+          }
+        },
+        {
+          "id": "hero-demo54-19",
+          "title": "Lakeside pier",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--tours--demo54-19.mp4",
+            "poster": "assets/tours/demo54-19.webp",
+            "width": 1920,
+            "height": 1080,
+            "duration": 8.041667,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "hero-demo54-15",
+          "title": "Elevator",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--tours--demo54-15.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-05-poster.webp",
+            "width": 1920,
+            "height": 1080,
+            "duration": 8.041667,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "hero-demo54-08",
+          "title": "Shop",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--tours--demo54-08.mp4",
+            "poster": "assets/gallery-path-1024-20261202/scene-07-poster.webp",
+            "width": 1920,
+            "height": 1080,
+            "duration": 8.041667,
+            "playback": "once"
+          }
+        },
+        {
+          "id": "hero-v05",
+          "title": "Bird on a branch",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--hero-20261204--v05.mp4",
+            "poster": "assets/hero-20261204/v05-poster.webp",
+            "width": 2560,
+            "height": 1350,
+            "duration": 5.005,
+            "playback": "loop"
+          }
+        },
+        {
+          "id": "hero-v07",
+          "title": "Duck by the pond",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--hero-20261204--v07.mp4",
+            "poster": "assets/hero-20261204/v07-poster.webp",
+            "width": 2560,
+            "height": 1440,
+            "duration": 15.3153,
+            "playback": "loop"
+          }
+        },
+        {
+          "id": "hero-v19",
+          "title": "Snail on moss",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--hero-20261204--v19.mp4",
+            "poster": "assets/hero-20261204/v19-poster.webp",
+            "width": 2560,
+            "height": 1436,
+            "duration": 40.473767,
+            "playback": "loop"
+          }
+        },
+        {
+          "id": "dynamic-02",
+          "title": "Fruit entering water",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--dynamic-02.mp4",
+            "poster": "assets/gallery-path-1024-20261202/dynamic-02-poster.webp",
+            "width": 960,
+            "height": 540,
+            "duration": 3.38,
+            "playback": "loop"
+          }
+        },
+        {
+          "id": "dynamic-01",
+          "title": "Robotic box folding",
+          "video": {
+            "src": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--dynamic-01.mp4",
+            "poster": "assets/gallery-path-1024-20261202/dynamic-01-poster.webp",
+            "width": 960,
+            "height": 720,
+            "duration": 9.8,
+            "playback": "loop"
+          }
+        }
+      ]
+    }
+  ]
+}
