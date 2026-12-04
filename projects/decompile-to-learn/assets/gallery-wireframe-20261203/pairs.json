@@ -1,0 +1,486 @@
+{
+  "schema": 1,
+  "items": {
+    "scene-01": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-01-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-01-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "scene-02": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-02-wireframe.webp",
+        "width": 2500,
+        "height": 1080
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-02-poster.webp",
+        "width": 2500,
+        "height": 1080
+      }
+    },
+    "scene-03": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-03-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-03-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "scene-04": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-04-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-04-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "scene-05": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-05-wireframe.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-05-poster.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "scene-06": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-06-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-06-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "scene-07": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-07-wireframe.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-07-poster.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "scene-08": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-08-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-08-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "scene-09": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-09-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-09-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "scene-10": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-10-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-10-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "scene-11": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-11-wireframe.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-11-poster.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "scene-12": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-12-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-12-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "scene-13": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-13-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-13-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "scene-14": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-14-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-14-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "scene-15": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-15-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-15-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "object-01": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/object-01-wireframe.webp",
+        "width": 1280,
+        "height": 1280
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/object-01-poster.webp",
+        "width": 1280,
+        "height": 1280
+      }
+    },
+    "object-02": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/object-02-wireframe.webp",
+        "width": 1280,
+        "height": 1280
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/object-02-poster.webp",
+        "width": 1280,
+        "height": 1280
+      }
+    },
+    "object-03": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/object-03-wireframe.webp",
+        "width": 1280,
+        "height": 1280
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/object-03-poster.webp",
+        "width": 1280,
+        "height": 1280
+      }
+    },
+    "object-04": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/object-04-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/object-04-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "object-05": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/object-05-wireframe.webp",
+        "width": 1280,
+        "height": 1280
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/object-05-poster.webp",
+        "width": 1280,
+        "height": 1280
+      }
+    },
+    "object-06": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/object-06-wireframe.webp",
+        "width": 1280,
+        "height": 1280
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/object-06-poster.webp",
+        "width": 1280,
+        "height": 1280
+      }
+    },
+    "object-07": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/object-07-wireframe.webp",
+        "width": 1280,
+        "height": 1280
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/object-07-poster.webp",
+        "width": 1280,
+        "height": 1280
+      }
+    },
+    "object-08": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/object-08-wireframe.webp",
+        "width": 1280,
+        "height": 1280
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/object-08-poster.webp",
+        "width": 1280,
+        "height": 1280
+      }
+    },
+    "object-09": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/object-09-wireframe.webp",
+        "width": 1280,
+        "height": 1280
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/object-09-poster.webp",
+        "width": 1280,
+        "height": 1280
+      }
+    },
+    "dynamic-01": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/dynamic-01-wireframe.webp",
+        "width": 960,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/dynamic-01-poster.webp",
+        "width": 960,
+        "height": 720
+      }
+    },
+    "dynamic-02": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/dynamic-02-wireframe.webp",
+        "width": 960,
+        "height": 540
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/dynamic-02-poster.webp",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "dynamic-03": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/dynamic-03-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/dynamic-03-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "dynamic-04": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/dynamic-04-wireframe.webp",
+        "width": 960,
+        "height": 540
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/dynamic-04-poster.webp",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "dynamic-05": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/dynamic-05-wireframe.webp",
+        "width": 640,
+        "height": 360,
+        "label": "Wireframe + volume"
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/dynamic-05-poster.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "dynamic-06": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/dynamic-06-wireframe.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/dynamic-06-poster.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "dynamic-07": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/dynamic-07-wireframe.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/dynamic-07-poster.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "dynamic-dominoes": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261204/dynamic-dominoes-wireframe.webp",
+        "width": 960,
+        "height": 540
+      },
+      "render": {
+        "src": "assets/dynamic-demos/domino-chain-reaction/output-poster.jpg",
+        "width": 800,
+        "height": 450
+      }
+    },
+    "dynamic-basketball": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261204/dynamic-basketball-wireframe.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "render": {
+        "src": "assets/tours/basketball-landscape-81e351fd439d9e6a.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "dynamic-pouring-water": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261204/dynamic-pouring-water-wireframe.webp",
+        "width": 960,
+        "height": 1706
+      },
+      "render": {
+        "src": "assets/gallery-wireframe-20261204/dynamic-pouring-water-render.webp",
+        "width": 960,
+        "height": 1706
+      }
+    },
+    "hero-demo54-19": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261204/hero-demo54-19-wireframe.webp",
+        "width": 960,
+        "height": 540
+      },
+      "render": {
+        "src": "assets/tours/demo54-19.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "hero-demo54-15": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-05-wireframe.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-05-poster.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "hero-demo54-08": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261203/scene-07-wireframe.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "render": {
+        "src": "assets/gallery-path-1024-20261202/scene-07-poster.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "hero-v05": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261204/hero-v05-wireframe.webp",
+        "width": 800,
+        "height": 422
+      },
+      "render": {
+        "src": "assets/hero-20261204/v05-poster.webp",
+        "width": 1600,
+        "height": 844
+      }
+    },
+    "hero-v07": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261204/hero-v07-wireframe.webp",
+        "width": 800,
+        "height": 450
+      },
+      "render": {
+        "src": "assets/hero-20261204/v07-poster.webp",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "hero-v19": {
+      "wireframe": {
+        "src": "assets/gallery-wireframe-20261204/hero-v19-wireframe.webp",
+        "width": 800,
+        "height": 449
+      },
+      "render": {
+        "src": "assets/hero-20261204/v19-poster.webp",
+        "width": 1600,
+        "height": 898
+      }
+    }
+  }
+}
