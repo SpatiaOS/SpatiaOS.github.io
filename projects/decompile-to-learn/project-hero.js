@@ -1,4 +1,5 @@
-import {loadVideoSource, retryVideoSource} from './video-source.js?v=20261204-web-v1';
+import {loadVideoSource, retryVideoSource} from './video-source.js?v=20261204-web-v2';
+import {heroThumbnail} from './image-previews.js?v=20261204-previews';
 
 // The visible film and one prepared successor use two bounded video slots.
 const $=s=>document.querySelector(s),stage=$('#hero-viewport'),frame=$('.cinema-frame');
@@ -228,7 +229,9 @@ try{
  const rail=$('.scene-choices');rail.style.setProperty('--scene-count',scenes.length);
  scenes.forEach((scene,i)=>{
   const b=document.createElement('button');b.type='button';b.dataset.filmChoice=scene.id;b.dataset.fit=scene.fit||'cover';
-  const image=document.createElement('img');image.src=scene.poster;image.alt='';image.width=128;image.height=60;image.loading='lazy';
+  const image=document.createElement('img');image.alt='';image.width=128;image.height=60;image.loading='lazy';image.decoding='async';
+  image.addEventListener('error',()=>{image.src=scene.poster;},{once:true});
+  image.src=heroThumbnail(scene.poster);
   const label=document.createElement('span'),number=document.createElement('small');number.textContent=String(i+1).padStart(2,'0');
   b.append(image,label,number);b.addEventListener('click',()=>{if(i!==requested||failed)choose(i,{retry:failed});});rail.append(b);
  });
