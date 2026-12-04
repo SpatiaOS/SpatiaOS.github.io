@@ -1,4 +1,5 @@
-'use strict';
+import {loadVideoSource, retryVideoSource} from './video-source.js?v=20261204-web-v1';
+
 (() => {
   const root = document.querySelector('#showcase-gallery');
   if (!root) return;
@@ -38,20 +39,34 @@
     const video = document.createElement('video');
     video.id = 'gallery-dialog-video'; video.className = 'gallery-dialog-video';
     video.controls = true; video.playsInline = true; video.preload = 'none'; video.muted = true; video.defaultMuted = true;
-    video.loop = item.video.playback === 'loop'; video.setAttribute('playsinline', '');
+    video.loop = item.video.playback === 'loop';
     video.setAttribute('aria-label', item.title + ' video'); video.width = item.video.width; video.height = item.video.height;
     video.poster = item.pair.render.src; dialogVideo = video; fullImage.before(video);
     navigation.hidden = false; position.textContent = (index + 1) + ' / ' + items.length;
     previous.disabled = index === 0; next.disabled = index === items.length - 1;
-    originalLink.href = item.video.src; originalLink.textContent = 'Open video';
-    dialog.dataset.galleryId = item.id; dialog.dataset.galleryMedia = 'video';
+    originalLink.href = item.video.src; originalLink.textContent = 'Original video';
+    dialog.dataset.galleryId = item.id;
     const wasOpen = dialog.open;
     if (!wasOpen) dialog.showModal();
     // Only an explicit card or viewer-navigation action attaches a video URL.
-    video.src = item.video.src; video.load();
     const generation = viewerGeneration;
+    let wantsPlayback = true;
+    video.addEventListener('play', () => { wantsPlayback = true; });
+    video.addEventListener('pause', () => {
+      // A media failure can pause the element without changing the user's intent.
+      if (!video.error) wantsPlayback = false;
+    });
+    video.addEventListener('error', () => {
+      const resume = wantsPlayback && !document.hidden;
+      if (generation !== viewerGeneration || !dialog.open || !retryVideoSource(video)) return;
+      if (!resume) return;
+      video.play().then(() => {
+        if (generation !== viewerGeneration || !dialog.open || document.hidden || !wantsPlayback) video.pause();
+      }).catch(() => { /* Native playback controls remain available. */ });
+    });
+    loadVideoSource(video, item.video.src); video.load();
     video.play().then(() => {
-      if (generation !== viewerGeneration || !dialog.open) video.pause();
+      if (generation !== viewerGeneration || !dialog.open || document.hidden || !wantsPlayback) video.pause();
     }).catch(() => { /* Native playback controls remain available. */ });
     if (!wasOpen) document.querySelector('#close-dialog').focus();
   }
@@ -61,7 +76,7 @@
     // Paper figures retain the report lightbox, without a gallery player.
     if (!event.target.closest('[data-lightbox]')) return;
     activeIndex = -1; navigation.hidden = true; resetDialogVideo();
-    delete dialog.dataset.galleryId; delete dialog.dataset.galleryMedia;
+    delete dialog.dataset.galleryId;
   });
   document.addEventListener('keydown', (event) => {
     if (!dialog.open || activeIndex < 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -81,18 +96,23 @@
       }
       button.focus({preventScroll: true});
     }
-    activeIndex = -1; navigation.hidden = true; delete dialog.dataset.galleryId; delete dialog.dataset.galleryMedia;
+    activeIndex = -1; navigation.hidden = true; delete dialog.dataset.galleryId;
   });
   function imageFor(asset, description) {
     const image = document.createElement('img');
-    image.src = asset.src; image.width = asset.width; image.height = asset.height;
-    image.alt = description; image.loading = 'lazy'; image.decoding = 'async';
+    image.dataset.src = asset.src; image.width = asset.width; image.height = asset.height;
+    image.alt = description; image.decoding = 'async';
     return image;
+  }
+  function loadCard(card) {
+    for (const image of card.querySelectorAll('img[data-src]')) {
+      image.src = image.dataset.src;
+      delete image.dataset.src;
+    }
   }
   function staticPair(item) {
     const pair = document.createElement('span'); pair.className = 'gallery-pair';
     if (item.pair.render.height > item.pair.render.width) pair.dataset.fit = 'contain';
-    pair.style.setProperty('--pair-ratio', item.pair.render.width + ' / ' + item.pair.render.height);
     [['wireframe', item.pair.wireframe.label || 'Wireframe'], ['render', 'Render']].forEach(([key, label]) => {
       const view = document.createElement('span'); view.className = 'gallery-pair-view'; view.dataset.view = key;
       const name = document.createElement('span'); name.className = 'gallery-pair-label'; name.textContent = label;
@@ -120,18 +140,34 @@
     forward.type = 'button'; forward.className = 'button compact gallery-track-next'; forward.textContent = 'Next';
     forward.setAttribute('aria-label', 'Next ' + group.title + ' gallery item'); forward.setAttribute('aria-controls', track.id);
     controls.append(back, range, forward);
+    let nearViewport = false, cardWidth = 0, step = 0, viewportWidth = 0, maxScroll = 0;
+    function measure() {
+      // Equal-width cards need one measurement per resize, not every card on
+      // every scroll frame. Keep the active range calculation layout-free.
+      cardWidth = cards[0].getBoundingClientRect().width;
+      step = cards.length > 1 ? cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left : cardWidth;
+      viewportWidth = track.clientWidth; maxScroll = track.scrollWidth - viewportWidth;
+      refresh();
+    }
     function refresh() {
-      const bounds = track.getBoundingClientRect();
-      const visible = cards.map((card, index) => ({bounds: card.getBoundingClientRect(), index})).filter((card) => card.bounds.right > bounds.left + 1 && card.bounds.left < bounds.right - 1);
-      if (visible.length) {
-        const first = visible[0].index + 1, last = visible[visible.length - 1].index + 1;
+      if (step <= 0) return;
+      const left = Math.max(0, track.scrollLeft);
+      const firstIndex = Math.max(0, Math.floor((left + 1 - cardWidth) / step) + 1);
+      const lastIndex = Math.min(cards.length - 1, Math.ceil((left + viewportWidth - 1) / step) - 1);
+      if (lastIndex >= firstIndex) {
+        const first = firstIndex + 1, last = lastIndex + 1;
         const text = first + (last > first ? '\u2013' + last : '') + ' / ' + cards.length;
         if (range.textContent !== text) {
           range.textContent = text;
           range.setAttribute('aria-label', group.title + ': items ' + first + (last > first ? ' to ' + last : '') + ' of ' + cards.length);
         }
+        if (nearViewport) {
+          // Prepare both views for visible cards and one neighbor. Full-size
+          // offscreen pairs otherwise compete with the selected video.
+          for (let index = Math.max(0, firstIndex - 1); index <= Math.min(cards.length - 1, lastIndex + 1); index++) loadCard(cards[index]);
+        }
       }
-      back.disabled = track.scrollLeft <= 2; forward.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+      back.disabled = left <= 2; forward.disabled = left >= maxScroll - 2;
     }
     let refreshPending = false;
     function scheduleRefresh() {
@@ -139,13 +175,12 @@
       refreshPending = true; requestAnimationFrame(() => { refreshPending = false; refresh(); });
     }
     function scrollToCard(index) {
-      const card = cards[Math.max(0, Math.min(cards.length - 1, index))];
-      const left = card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
-      track.scrollTo({left, behavior: reducedMotion.matches ? 'auto' : 'smooth'});
+      index = Math.max(0, Math.min(cards.length - 1, index));
+      loadCard(cards[index]);
+      track.scrollTo({left: index * step, behavior: reducedMotion.matches ? 'auto' : 'smooth'});
     }
     function move(direction) {
-      const left = track.getBoundingClientRect().left;
-      const nearest = cards.reduce((best, card, index) => Math.abs(card.getBoundingClientRect().left - left) < Math.abs(cards[best].getBoundingClientRect().left - left) ? index : best, 0);
+      const nearest = step > 0 ? Math.round(track.scrollLeft / step) : 0;
       scrollToCard(nearest + direction);
     }
     back.addEventListener('click', () => move(-1)); forward.addEventListener('click', () => move(1));
@@ -157,7 +192,12 @@
       else if (event.key === 'Home') { event.preventDefault(); scrollToCard(0); }
       else if (event.key === 'End') { event.preventDefault(); scrollToCard(cards.length - 1); }
     });
-    new ResizeObserver(scheduleRefresh).observe(track); tracks.push({refresh});
+    new ResizeObserver(measure).observe(track);
+    new IntersectionObserver(([entry]) => {
+      nearViewport = entry.isIntersecting;
+      if (nearViewport) refresh();
+    }, {rootMargin: '240px 0px'}).observe(track);
+    tracks.push({measure});
     return controls;
   }
   function renderGallery(data, pairs) {
@@ -174,6 +214,8 @@
         const card = document.createElement('figure'); card.className = 'gallery-card';
         const button = document.createElement('button');
         button.type = 'button'; button.className = 'gallery-image-button'; button.dataset.galleryId = item.id;
+        button.addEventListener('pointerenter', () => loadCard(card), {once: true});
+        button.addEventListener('focus', () => loadCard(card), {once: true});
         // A pointer click must not leave the render selected after the viewer closes.
         button.addEventListener('pointerdown', () => { button.dataset.pointerFocus = 'true'; });
         button.setAttribute('aria-label', 'Play video: ' + item.title); button.append(staticPair(item));
@@ -186,11 +228,9 @@
       }
       header.append(configureTrack(grid, group)); section.append(header, grid); fragment.append(section);
     }
-    root.replaceChildren(fragment); tracks.forEach((track) => track.refresh());
+    root.replaceChildren(fragment); tracks.forEach((track) => track.measure());
     root.setAttribute('aria-busy', 'false'); root.dataset.galleryReady = 'true';
-    root.dataset.galleryCount = String(items.length); root.dataset.galleryVideoCount = String(items.length); root.dataset.playback = 'click-only';
-    document.documentElement.dataset.galleryReady = 'true';
-    document.dispatchEvent(new CustomEvent('d2l-gallery-ready', {detail: {count: items.length, videoCount: items.length}}));
+    root.dataset.galleryCount = String(items.length); root.dataset.playback = 'click-only';
   }
   function isLocalAsset(value) {
     if (typeof value !== 'string' || !value.startsWith('assets/') || value.includes('..') || value.includes('\\')) return false;
@@ -221,7 +261,7 @@
     if (Object.keys(pairs.items).length !== ids.size) throw Error('Gallery pair count differs');
   }
   root.setAttribute('aria-busy', 'true');
-  Promise.all(['assets/gallery-20261202/gallery.json', 'assets/gallery-wireframe-20261203/pairs.json'].map((url) => fetch(url, {cache: 'no-cache'}).then((response) => {
+  Promise.all(['assets/gallery-20261202/gallery.json', 'assets/gallery-wireframe-20261203/pairs.json'].map((url) => fetch(url + '?v=20261204-perf').then((response) => {
     if (!response.ok) throw Error('Gallery could not be loaded');
     return response.json();
   }))).then(([data, pairs]) => {

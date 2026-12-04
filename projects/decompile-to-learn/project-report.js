@@ -35,7 +35,10 @@
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => lastImageButton?.focus({preventScroll: true}));
+  dialog.addEventListener('close', () => {
+    lastImageButton?.focus({preventScroll: true});
+    lastImageButton = null;
+  });
   $('#copy-citation').addEventListener('click', async () => {
     const value = $('#bibtex').textContent;
     try {

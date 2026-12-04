@@ -1,78 +1,4 @@
 {
-  "title": "Decompile to Learn: Self-Improving 3D Agents via Skill Distillation from Long-Horizon Trajectories",
-  "authors": [
-    {
-      "name": "Mengqi Zhou",
-      "affiliation_ids": [
-        1,
-        2
-      ]
-    },
-    {
-      "name": "Youtian Lin",
-      "affiliation_ids": [
-        1,
-        2
-      ]
-    },
-    {
-      "name": "Yikang Yang",
-      "affiliation_ids": [
-        1,
-        2
-      ]
-    },
-    {
-      "name": "Zhanpeng Hu",
-      "affiliation_ids": [
-        1,
-        2
-      ]
-    },
-    {
-      "name": "Leyi Xu",
-      "affiliation_ids": [
-        1
-      ]
-    },
-    {
-      "name": "Feihu Zhang",
-      "affiliation_ids": [
-        2
-      ]
-    },
-    {
-      "name": "Xun Cao",
-      "affiliation_ids": [
-        1
-      ]
-    },
-    {
-      "name": "Jiaheng Liu",
-      "affiliation_ids": [
-        1
-      ]
-    },
-    {
-      "name": "Yao Yao",
-      "affiliation_ids": [
-        1,
-        2
-      ]
-    }
-  ],
-  "affiliations": [
-    {
-      "id": 1,
-      "name": "Nanjing University"
-    },
-    {
-      "id": 2,
-      "name": "Envision"
-    }
-  ],
-  "abstract": "We introduce Decompile to Learn, a framework for skill-level recursive self-improvement in agentic 3D modeling. Through long-horizon decompilation, a coding agent constructs an executable 3D program from an image, video, or existing 3D model, recording its edits, the feedback it receives, and the criteria it uses to verify the result. A distillation agent turns these trajectories into a reusable skill that specifies which modeling procedures to use, when to apply them, and how to check their outputs. In each round, fresh agents test candidate skill revisions on the same tasks. Blind rankings of the resulting models and feedback from execution guide the next revision without task-specific scoring functions or model weight updates. Given a user-defined goal, the agent refines the skill without further human feedback. On 30 single-image 3D modeling tasks, all three agents score higher in output quality and Overall with the distilled skill. GPT-6 Astra’s overall quality score rises from 61.63 to 69.99. In a GPT-6 Astra ablation, distilling from both decompilation trajectories and trial feedback yields an overall score 4.74 points higher than distilling from trial feedback alone.",
-  "evaluation_case_count": 30,
   "skill_effects": [
     {
       "agent": "GPT-6 Astra",
@@ -80,22 +6,13 @@
       "rows": [
         {
           "values": {
-            "configuration": "Without skill",
-            "match": "62.72",
-            "quality": "60.54",
-            "overall": "61.63",
-            "delta_overall": "—",
-            "loo_range": "—"
+            "overall": "61.63"
           }
         },
         {
           "values": {
-            "configuration": "+ Skill",
-            "match": "67.90",
-            "quality": "72.08",
             "overall": "69.99",
-            "delta_overall": "+8.36",
-            "loo_range": "[+4.99, +9.70]"
+            "delta_overall": "+8.36"
           }
         }
       ]
@@ -106,22 +23,13 @@
       "rows": [
         {
           "values": {
-            "configuration": "Without skill",
-            "match": "43.02",
-            "quality": "49.77",
-            "overall": "46.40",
-            "delta_overall": "—",
-            "loo_range": "—"
+            "overall": "46.40"
           }
         },
         {
           "values": {
-            "configuration": "+ Skill",
-            "match": "43.36",
-            "quality": "56.74",
             "overall": "50.05",
-            "delta_overall": "+3.65",
-            "loo_range": "[+0.64, +6.87]"
+            "delta_overall": "+3.65"
           }
         }
       ]
@@ -132,87 +40,16 @@
       "rows": [
         {
           "values": {
-            "configuration": "Without skill",
-            "match": "47.48",
-            "quality": "62.19",
-            "overall": "54.84",
-            "delta_overall": "—",
-            "loo_range": "—"
+            "overall": "54.84"
           }
         },
         {
           "values": {
-            "configuration": "+ Skill",
-            "match": "49.68",
-            "quality": "66.22",
             "overall": "57.95",
-            "delta_overall": "+3.11",
-            "loo_range": "[+0.72, +4.88]"
+            "delta_overall": "+3.11"
           }
         }
       ]
-    }
-  ],
-  "columns": [
-    {
-      "key": "config",
-      "label": "Config."
-    },
-    {
-      "key": "overall",
-      "label": "Overall"
-    },
-    {
-      "key": "tokens_m",
-      "label": "Tokens (M)"
-    },
-    {
-      "key": "time_min",
-      "label": "Time (min)"
-    },
-    {
-      "key": "match",
-      "label": "Match"
-    },
-    {
-      "key": "ms_ssim",
-      "label": "MS-SSIM"
-    },
-    {
-      "key": "lpips",
-      "label": "LPIPS"
-    },
-    {
-      "key": "gpt_m",
-      "label": "GPT-M"
-    },
-    {
-      "key": "cd",
-      "label": "CD"
-    },
-    {
-      "key": "f1_at_1pct",
-      "label": "F1 @ 1%"
-    },
-    {
-      "key": "quality",
-      "label": "Quality"
-    },
-    {
-      "key": "musiq",
-      "label": "MUSIQ"
-    },
-    {
-      "key": "nima",
-      "label": "NIMA"
-    },
-    {
-      "key": "gpt_r",
-      "label": "GPT-R"
-    },
-    {
-      "key": "ie",
-      "label": "IE"
     }
   ],
   "benchmarks": [
@@ -224,77 +61,25 @@
         {
           "values": {
             "config": "Multi-view",
-            "overall": "54.91",
-            "tokens_m": "5.18",
-            "time_min": "60.0",
-            "match": "44.48",
-            "ms_ssim": "0.83",
-            "lpips": "0.00",
-            "gpt_m": "71.33",
-            "cd": "78.32",
-            "f1_at_1pct": "71.92",
-            "quality": "65.34",
-            "musiq": "41.59",
-            "nima": "77.38",
-            "gpt_r": "58.00",
-            "ie": "84.38"
+            "overall": "54.91"
           }
         },
         {
           "values": {
             "config": "Native 3D",
-            "overall": "67.16",
-            "tokens_m": "5.56",
-            "time_min": "26.9",
-            "match": "50.26",
-            "ms_ssim": "0.00",
-            "lpips": "5.73",
-            "gpt_m": "71.07",
-            "cd": "88.29",
-            "f1_at_1pct": "86.20",
-            "quality": "84.05",
-            "musiq": "92.03",
-            "nima": "83.05",
-            "gpt_r": "77.44",
-            "ie": "83.69"
+            "overall": "67.16"
           }
         },
         {
           "values": {
             "config": "Video",
-            "overall": "49.81",
-            "tokens_m": "6.75",
-            "time_min": "41.5",
-            "match": "48.33",
-            "ms_ssim": "22.15",
-            "lpips": "22.39",
-            "gpt_m": "62.07",
-            "cd": "69.74",
-            "f1_at_1pct": "65.29",
-            "quality": "51.29",
-            "musiq": "30.42",
-            "nima": "63.60",
-            "gpt_r": "48.00",
-            "ie": "63.13"
+            "overall": "49.81"
           }
         },
         {
           "values": {
             "config": "Single image",
-            "overall": "61.63",
-            "tokens_m": "3.82",
-            "time_min": "25.0",
-            "match": "62.72",
-            "ms_ssim": "68.21",
-            "lpips": "67.35",
-            "gpt_m": "68.13",
-            "cd": "59.29",
-            "f1_at_1pct": "50.64",
-            "quality": "60.54",
-            "musiq": "63.53",
-            "nima": "73.77",
-            "gpt_r": "55.22",
-            "ie": "49.65"
+            "overall": "61.63"
           }
         }
       ]
@@ -307,96 +92,31 @@
         {
           "values": {
             "config": "PyChrono",
-            "overall": "56.83",
-            "tokens_m": "4.71",
-            "time_min": "26.9",
-            "match": "54.43",
-            "ms_ssim": "65.10",
-            "lpips": "65.53",
-            "gpt_m": "25.53",
-            "cd": "64.46",
-            "f1_at_1pct": "51.51",
-            "quality": "59.23",
-            "musiq": "49.17",
-            "nima": "57.89",
-            "gpt_r": "32.56",
-            "ie": "97.29"
+            "overall": "56.83"
           }
         },
         {
           "values": {
             "config": "Three.js",
-            "overall": "54.50",
-            "tokens_m": "5.52",
-            "time_min": "37.0",
-            "match": "57.32",
-            "ms_ssim": "64.36",
-            "lpips": "64.66",
-            "gpt_m": "34.00",
-            "cd": "66.80",
-            "f1_at_1pct": "56.78",
-            "quality": "51.68",
-            "musiq": "54.73",
-            "nima": "72.23",
-            "gpt_r": "29.89",
-            "ie": "49.85"
+            "overall": "54.50"
           }
         },
         {
           "values": {
             "config": "CadQuery",
-            "overall": "61.52",
-            "tokens_m": "5.40",
-            "time_min": "26.3",
-            "match": "59.76",
-            "ms_ssim": "49.20",
-            "lpips": "52.97",
-            "gpt_m": "73.80",
-            "cd": "66.95",
-            "f1_at_1pct": "55.86",
-            "quality": "63.27",
-            "musiq": "54.87",
-            "nima": "45.45",
-            "gpt_r": "55.78",
-            "ie": "96.98"
+            "overall": "61.52"
           }
         },
         {
           "values": {
             "config": "Godot",
-            "overall": "57.54",
-            "tokens_m": "4.15",
-            "time_min": "28.4",
-            "match": "61.88",
-            "ms_ssim": "72.87",
-            "lpips": "72.24",
-            "gpt_m": "59.07",
-            "cd": "59.03",
-            "f1_at_1pct": "46.20",
-            "quality": "53.20",
-            "musiq": "61.65",
-            "nima": "53.22",
-            "gpt_r": "24.89",
-            "ie": "73.03"
+            "overall": "57.54"
           }
         },
         {
           "values": {
             "config": "Blender",
-            "overall": "61.63",
-            "tokens_m": "3.82",
-            "time_min": "25.0",
-            "match": "62.72",
-            "ms_ssim": "68.21",
-            "lpips": "67.35",
-            "gpt_m": "68.13",
-            "cd": "59.29",
-            "f1_at_1pct": "50.64",
-            "quality": "60.54",
-            "musiq": "63.53",
-            "nima": "73.77",
-            "gpt_r": "55.22",
-            "ie": "49.65"
+            "overall": "61.63"
           }
         }
       ]
@@ -409,134 +129,43 @@
         {
           "values": {
             "config": "GPT-6 Luna",
-            "overall": "52.40",
-            "tokens_m": "2.62",
-            "time_min": "22.2",
-            "match": "32.68",
-            "ms_ssim": "39.93",
-            "lpips": "47.04",
-            "gpt_m": "47.73",
-            "cd": "14.17",
-            "f1_at_1pct": "14.54",
-            "quality": "72.12",
-            "musiq": "78.55",
-            "nima": "74.70",
-            "gpt_r": "44.22",
-            "ie": "91.02"
+            "overall": "52.40"
           }
         },
         {
           "values": {
             "config": "GPT-6.1 Sol",
-            "overall": "60.49",
-            "tokens_m": "4.40",
-            "time_min": "41.2",
-            "match": "59.96",
-            "ms_ssim": "56.93",
-            "lpips": "56.36",
-            "gpt_m": "68.73",
-            "cd": "64.28",
-            "f1_at_1pct": "53.52",
-            "quality": "61.02",
-            "musiq": "55.10",
-            "nima": "64.53",
-            "gpt_r": "54.44",
-            "ie": "70.00"
+            "overall": "60.49"
           }
         },
         {
           "values": {
             "config": "GPT-6 Astra",
-            "overall": "61.63",
-            "tokens_m": "3.82",
-            "time_min": "25.0",
-            "match": "62.72",
-            "ms_ssim": "68.21",
-            "lpips": "67.35",
-            "gpt_m": "68.13",
-            "cd": "59.29",
-            "f1_at_1pct": "50.64",
-            "quality": "60.54",
-            "musiq": "63.53",
-            "nima": "73.77",
-            "gpt_r": "55.22",
-            "ie": "49.65"
+            "overall": "61.63"
           }
         },
         {
           "values": {
             "config": "Qwen3.8 Max",
-            "overall": "53.22",
-            "tokens_m": "5.41",
-            "time_min": "---",
-            "match": "41.28",
-            "ms_ssim": "39.51",
-            "lpips": "40.55",
-            "gpt_m": "33.00",
-            "cd": "54.82",
-            "f1_at_1pct": "38.52",
-            "quality": "65.15",
-            "musiq": "59.01",
-            "nima": "59.70",
-            "gpt_r": "41.89",
-            "ie": "100.00"
+            "overall": "53.22"
           }
         },
         {
           "values": {
             "config": "GLM-5.3 Flash",
-            "overall": "28.04",
-            "tokens_m": "4.60",
-            "time_min": "---",
-            "match": "19.95",
-            "ms_ssim": "6.37",
-            "lpips": "12.15",
-            "gpt_m": "2.07",
-            "cd": "44.73",
-            "f1_at_1pct": "34.44",
-            "quality": "36.13",
-            "musiq": "65.19",
-            "nima": "17.58",
-            "gpt_r": "8.22",
-            "ie": "53.52"
+            "overall": "28.04"
           }
         },
         {
           "values": {
             "config": "Gemini 4 Argon",
-            "overall": "53.33",
-            "tokens_m": "4.21",
-            "time_min": "---",
-            "match": "62.43",
-            "ms_ssim": "75.90",
-            "lpips": "69.73",
-            "gpt_m": "57.60",
-            "cd": "60.30",
-            "f1_at_1pct": "48.60",
-            "quality": "44.23",
-            "musiq": "49.64",
-            "nima": "35.08",
-            "gpt_r": "58.78",
-            "ie": "33.41"
+            "overall": "53.33"
           }
         },
         {
           "values": {
             "config": "DeepSeek V4.1 Flash",
-            "overall": "60.98",
-            "tokens_m": "14.75",
-            "time_min": "---",
-            "match": "52.92",
-            "ms_ssim": "45.97",
-            "lpips": "52.07",
-            "gpt_m": "53.93",
-            "cd": "65.83",
-            "f1_at_1pct": "46.82",
-            "quality": "69.04",
-            "musiq": "74.89",
-            "nima": "91.21",
-            "gpt_r": "60.56",
-            "ie": "49.49"
+            "overall": "60.98"
           }
         }
       ]
@@ -549,96 +178,31 @@
         {
           "values": {
             "config": "Codex",
-            "overall": "61.63",
-            "tokens_m": "3.82",
-            "time_min": "25.0",
-            "match": "62.72",
-            "ms_ssim": "68.21",
-            "lpips": "67.35",
-            "gpt_m": "68.13",
-            "cd": "59.29",
-            "f1_at_1pct": "50.64",
-            "quality": "60.54",
-            "musiq": "63.53",
-            "nima": "73.77",
-            "gpt_r": "55.22",
-            "ie": "49.65"
+            "overall": "61.63"
           }
         },
         {
           "values": {
             "config": "Codex Goal",
-            "overall": "59.34",
-            "tokens_m": "4.58",
-            "time_min": "30.4",
-            "match": "61.28",
-            "ms_ssim": "61.98",
-            "lpips": "61.16",
-            "gpt_m": "68.00",
-            "cd": "62.56",
-            "f1_at_1pct": "52.72",
-            "quality": "57.39",
-            "musiq": "57.35",
-            "nima": "65.72",
-            "gpt_r": "53.67",
-            "ie": "52.83"
+            "overall": "59.34"
           }
         },
         {
           "values": {
             "config": "Hermes",
-            "overall": "62.44",
-            "tokens_m": "2.58",
-            "time_min": "---",
-            "match": "65.42",
-            "ms_ssim": "70.78",
-            "lpips": "70.32",
-            "gpt_m": "66.67",
-            "cd": "63.85",
-            "f1_at_1pct": "55.50",
-            "quality": "59.46",
-            "musiq": "69.52",
-            "nima": "63.11",
-            "gpt_r": "49.44",
-            "ie": "55.76"
+            "overall": "62.44"
           }
         },
         {
           "values": {
             "config": "OpenCode",
-            "overall": "58.38",
-            "tokens_m": "1.87",
-            "time_min": "82.5",
-            "match": "64.43",
-            "ms_ssim": "75.38",
-            "lpips": "73.99",
-            "gpt_m": "66.00",
-            "cd": "56.72",
-            "f1_at_1pct": "50.06",
-            "quality": "52.33",
-            "musiq": "69.54",
-            "nima": "53.97",
-            "gpt_r": "53.22",
-            "ie": "32.57"
+            "overall": "58.38"
           }
         },
         {
           "values": {
             "config": "PI",
-            "overall": "65.34",
-            "tokens_m": "1.60",
-            "time_min": "46.3",
-            "match": "70.49",
-            "ms_ssim": "71.16",
-            "lpips": "71.62",
-            "gpt_m": "77.93",
-            "cd": "72.46",
-            "f1_at_1pct": "59.28",
-            "quality": "60.19",
-            "musiq": "0.00",
-            "nima": "84.43",
-            "gpt_r": "80.44",
-            "ie": "75.90"
+            "overall": "65.34"
           }
         }
       ]
@@ -651,96 +215,31 @@
         {
           "values": {
             "config": "VIGA",
-            "overall": "47.40",
-            "tokens_m": "0.14",
-            "time_min": "13.3",
-            "match": "29.49",
-            "ms_ssim": "20.83",
-            "lpips": "28.41",
-            "gpt_m": "17.00",
-            "cd": "56.76",
-            "f1_at_1pct": "24.47",
-            "quality": "65.30",
-            "musiq": "74.68",
-            "nima": "69.10",
-            "gpt_r": "39.44",
-            "ie": "77.96"
+            "overall": "47.40"
           }
         },
         {
           "values": {
             "config": "Resource2Skill",
-            "overall": "59.78",
-            "tokens_m": "1.21",
-            "time_min": "20.0",
-            "match": "45.68",
-            "ms_ssim": "50.47",
-            "lpips": "57.07",
-            "gpt_m": "45.53",
-            "cd": "60.60",
-            "f1_at_1pct": "14.73",
-            "quality": "73.87",
-            "musiq": "65.42",
-            "nima": "74.95",
-            "gpt_r": "57.11",
-            "ie": "98.01"
+            "overall": "59.78"
           }
         },
         {
           "values": {
             "config": "img2cad",
-            "overall": "52.65",
-            "tokens_m": "4.43",
-            "time_min": "30.0",
-            "match": "47.59",
-            "ms_ssim": "42.70",
-            "lpips": "43.10",
-            "gpt_m": "42.93",
-            "cd": "68.12",
-            "f1_at_1pct": "41.09",
-            "quality": "57.71",
-            "musiq": "68.13",
-            "nima": "78.77",
-            "gpt_r": "32.00",
-            "ie": "51.94"
+            "overall": "52.65"
           }
         },
         {
           "values": {
             "config": "Claude Fable 5.2",
-            "overall": "56.17",
-            "tokens_m": "7.41",
-            "time_min": "20.8",
-            "match": "56.99",
-            "ms_ssim": "61.17",
-            "lpips": "60.85",
-            "gpt_m": "53.53",
-            "cd": "69.66",
-            "f1_at_1pct": "39.74",
-            "quality": "55.35",
-            "musiq": "61.03",
-            "nima": "41.56",
-            "gpt_r": "49.67",
-            "ie": "69.15"
+            "overall": "56.17"
           }
         },
         {
           "values": {
             "config": "GPT-6 Astra + Skill (Ours)",
-            "overall": "69.99",
-            "tokens_m": "4.70",
-            "time_min": "40.5",
-            "match": "67.90",
-            "ms_ssim": "69.25",
-            "lpips": "70.82",
-            "gpt_m": "69.20",
-            "cd": "70.24",
-            "f1_at_1pct": "59.98",
-            "quality": "72.08",
-            "musiq": "71.67",
-            "nima": "95.45",
-            "gpt_r": "55.56",
-            "ie": "65.64"
+            "overall": "69.99"
           }
         }
       ]
