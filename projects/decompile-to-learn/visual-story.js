@@ -7,8 +7,8 @@
     if (text !== undefined) element.textContent = text;
     return element;
   };
-  function axis(className = '') {
-    const row = make('div', 'visual-axis ' + className);
+  function axis() {
+    const row = make('div', 'visual-axis');
     row.setAttribute('aria-hidden', 'true');
     const ticks = make('div', 'visual-axis-ticks');
     [0, 25, 50, 75, 100].forEach((value) => ticks.append(make('span', '', value)));
@@ -89,7 +89,7 @@
   }
 
   renderAblations();
-  fetch('assets/report-20261201/paper-data.json')
+  fetch('assets/report-20261201/paper-data.json?v=20261204-perf')
     .then((response) => {if (!response.ok) throw Error('Results could not be loaded'); return response.json();})
     .then((data) => {
       renderSkills(data);

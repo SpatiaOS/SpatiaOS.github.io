@@ -1,106 +1,55 @@
 [
   {
     "id": "demo54-19",
-    "name": [
-      "Moonlit pier",
-      "月夜湖畔"
-    ],
-    "description": [
-      "Moonlight across still water and a weathered wooden pier.",
-      "月光映照静水与风化的木栈桥。"
-    ],
+    "name": "Lakeside pier",
     "video": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--tours--demo54-19.mp4",
     "poster": "assets/tours/demo54-19.webp"
   },
   {
     "id": "demo54-15",
-    "name": [
-      "Elevator landing",
-      "旧电梯厅"
-    ],
-    "description": [
-      "Worn green walls, brushed metal and a checkerboard floor.",
-      "斑驳绿墙、金属电梯与棋盘格地砖。"
-    ],
+    "name": "Elevator",
     "video": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--tours--demo54-15.mp4",
     "poster": "assets/tours/demo54-15.webp"
   },
   {
     "id": "demo54-08",
-    "name": [
-      "Corner shop",
-      "街角小店"
-    ],
-    "description": [
-      "A stocked refrigerator and shelves inside a weathered neighborhood shop.",
-      "旧街区小店里装满饮料的冰柜与货架。"
-    ],
+    "name": "Shop",
     "video": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--tours--demo54-08.mp4",
     "poster": "assets/tours/demo54-08.webp"
   },
   {
     "id": "hero-v05",
-    "name": [
-      "Bird on a branch",
-      "枝头小鸟"
-    ],
+    "name": "Bird on a branch",
     "video": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--hero-20261204--v05.mp4",
     "poster": "assets/hero-20261204/v05-poster.webp",
-    "kind": "dynamic",
-    "fit": "cover",
-    "width": 2560,
-    "height": 1350
+    "fit": "cover"
   },
   {
     "id": "hero-v07",
-    "name": [
-      "Duck by the pond",
-      "池边鸭子"
-    ],
+    "name": "Duck by the pond",
     "video": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--hero-20261204--v07.mp4",
     "poster": "assets/hero-20261204/v07-poster.webp",
-    "kind": "dynamic",
-    "fit": "cover",
-    "width": 2560,
-    "height": 1440
+    "fit": "cover"
   },
   {
     "id": "dynamic-04",
-    "name": [
-      "Falling coins",
-      "落币"
-    ],
+    "name": "Falling coins",
     "video": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--dynamic-04.mp4",
     "poster": "assets/gallery-path-1024-20261202/dynamic-04-poster.webp",
-    "kind": "dynamic",
-    "fit": "cover",
-    "width": 960,
-    "height": 540
+    "fit": "cover"
   },
   {
     "id": "dynamic-06",
-    "name": [
-      "Car on a wet street",
-      "雨天街道上的汽车"
-    ],
+    "name": "Car on a wet street",
     "video": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--gallery-path-1024-20261202--dynamic-06.mp4",
     "poster": "assets/gallery-path-1024-20261202/dynamic-06-poster.webp",
-    "kind": "dynamic",
-    "fit": "cover",
-    "width": 1920,
-    "height": 1080
+    "fit": "cover"
   },
   {
     "id": "hero-v19",
-    "name": [
-      "Snail on moss",
-      "苔藓上的蜗牛"
-    ],
+    "name": "Snail on moss",
     "video": "https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/assets--hero-20261204--v19.mp4",
     "poster": "assets/hero-20261204/v19-poster.webp",
-    "kind": "dynamic",
-    "fit": "cover",
-    "width": 2560,
-    "height": 1436
+    "fit": "cover"
   }
 ]
