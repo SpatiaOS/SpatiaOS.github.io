@@ -27,8 +27,6 @@ jobs:
           fetch-depth: 1
       - name: Check project publication boundary
         run: node projects/P3D-Bench/tools/check-publication.mjs
-      - name: Withhold Decompile to Learn until public release
-        run: rm -rf -- projects/decompile-to-learn
       - name: Drop non-site files
         run: rm -rf .git .github
       - name: Configure Pages
