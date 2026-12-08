@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="project-hero.css?v=20261205-envision">
   <link rel="stylesheet" href="visual-story.css?v=20261204-perf">
   <script src="project-report.js?v=20261204-perf" defer></script>
-  <script type="module" src="showcase-gallery.js?v=20261204-preview-v2"></script>
+  <script type="module" src="showcase-gallery.js?v=20261208-arxiv"></script>
   <script type="module" src="project-hero.js?v=20261204-preview-v2"></script>
   <script src="visual-story.js?v=20261204-perf" defer></script>
 </head>
@@ -29,7 +29,7 @@
     <button class="menu-button" id="menu-button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
     <nav id="site-nav" aria-label="Main navigation">
       <a href="#method">Method</a><a href="#results">Results</a><a href="#showcase">Showcase</a>
-      <a class="nav-paper" href="https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/paper.pdf" target="_blank" rel="noopener">Read the report</a>
+      <a class="nav-paper" href="https://arxiv.org/pdf/2612.11310" target="_blank" rel="noopener">Read the report</a>
     </nav>
   </div>
 </header>
@@ -52,7 +52,7 @@
           </div>
           <p class="affiliations"><span><sup>1</sup> Nanjing University</span><span class="envision-affiliation"><sup>2</sup><img class="envision-wordmark" src="assets/brand/envision-wordmark.webp" alt="Envision" width="104" height="20"></span></p>
           <div class="cinema-links">
-            <a class="button primary" href="https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/paper.pdf" target="_blank" rel="noopener">Technical report</a>
+            <a class="button primary" href="https://arxiv.org/abs/2612.11310" target="_blank" rel="noopener">Paper (arXiv)</a>
             <a class="button" href="https://github.com/SpatiaOS" target="_blank" rel="noopener">SpatiaOS on GitHub</a>
             <a class="button" href="#method">Explore the method</a>
           </div>
@@ -92,7 +92,7 @@
       <div id="ablation-chart" aria-label="Overall scores for review-gate and trajectory-use ablations"></div>
       <script id="ablation-data" type="application/json">[{"title":"Review gates","rows":[{"label":"Codex baseline","overall":"61.63","highlight":false},{"label":"Quality only","overall":"70.95","highlight":false},{"label":"Alignment only","overall":"67.12","highlight":false},{"label":"Full harness","overall":"75.39","highlight":true}]},{"title":"Trajectory evidence","rows":[{"label":"Without skill","overall":"61.63","highlight":false},{"label":"+ Skill (no trajectories)","overall":"65.25","highlight":false},{"label":"+ Skill (with trajectories)","overall":"69.99","highlight":true}]}]</script>
     </section>
-    <p class="chart-note report-details-link">Full metrics and leave-one-out results are in the <a href="https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/paper.pdf" target="_blank" rel="noopener">technical report</a>.</p>
+    <p class="chart-note report-details-link">Full metrics and leave-one-out results are in the <a href="https://arxiv.org/pdf/2612.11310" target="_blank" rel="noopener">technical report</a>.</p>
   </section>
 
   <section class="showcase section" id="showcase" aria-labelledby="showcase-title"><div class="wrap">
@@ -100,18 +100,19 @@
     <div id="showcase-gallery" aria-label="Modeling result gallery"><p class="gallery-loading" role="status">Loading gallery…</p></div>
   </div></section>
 
-  <section class="citation section wrap" id="citation" aria-labelledby="citation-title"><div class="subsection-heading"><div><p class="eyebrow">Reference the work</p><h2 id="citation-title">Citation</h2></div><button id="copy-citation" class="button compact">Copy BibTeX</button></div><pre><code id="bibtex">@techreport{zhou2026decompile,
+  <section class="citation section wrap" id="citation" aria-labelledby="citation-title"><div class="subsection-heading"><div><p class="eyebrow">Reference the work</p><h2 id="citation-title">Citation</h2></div><button id="copy-citation" class="button compact">Copy BibTeX</button></div><pre><code id="bibtex">@article{zhou2026decompile,
   title = {Decompile to Learn: Self-Improving 3D Agents via Skill
            Distillation from Long-Horizon Trajectories},
   author = {Zhou, Mengqi and Lin, Youtian and Yang, Yikang and Hu, Zhanpeng
             and Xu, Leyi and Zhang, Feihu and Cao, Xun and Liu, Jiaheng
             and Yao, Yao},
-  institution = {Nanjing University and Envision},
+  journal = {arXiv preprint arXiv:2612.11310},
   year = {2026},
-  url = {https://spatiaos.github.io/projects/decompile-to-learn/}
+  doi = {10.48550/arXiv.2612.11310},
+  url = {https://arxiv.org/abs/2612.11310}
 }</code></pre><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p></section>
 </main>
-<footer class="footer wrap"><div><a class="brand" href="#top">Decompile to Learn</a><p>Nanjing University · Envision</p></div><div class="footer-links"><a href="https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/paper.pdf" target="_blank" rel="noopener">Technical report</a><a href="https://github.com/SpatiaOS" target="_blank" rel="noopener">SpatiaOS on GitHub</a><a href="#top">Back to top</a></div></footer>
+<footer class="footer wrap"><div><a class="brand" href="#top">Decompile to Learn</a><p>Nanjing University · Envision</p></div><div class="footer-links"><a href="https://arxiv.org/abs/2612.11310" target="_blank" rel="noopener">Paper (arXiv)</a><a href="https://github.com/SpatiaOS" target="_blank" rel="noopener">SpatiaOS on GitHub</a><a href="#top">Back to top</a></div></footer>
 <dialog id="image-dialog" aria-labelledby="image-dialog-title"><div class="dialog-heading"><h2 id="image-dialog-title">Image</h2><button id="close-dialog" class="dialog-close" aria-label="Close image">×</button></div><img id="dialog-image" alt=""><a id="dialog-original" target="_blank" rel="noopener">Open full-resolution image</a></dialog>
 <noscript><p class="noscript">The report and figures are available without JavaScript. Result charts and image previews require JavaScript.</p></noscript>
 </body>
