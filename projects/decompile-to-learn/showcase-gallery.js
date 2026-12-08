@@ -269,7 +269,7 @@ import {prepareCardPreview, loadCardPreview} from './image-previews.js?v=2026120
     validate(data, pairs); renderGallery(data, pairs);
   }).catch(() => {
     const message = document.createElement('p'); message.className = 'gallery-unavailable'; message.append('The gallery is available in the ');
-    const link = document.createElement('a'); link.href = 'https://github.com/SpatiaOS/SpatiaOS.github.io/releases/download/decompile-to-learn-media-20261204/paper.pdf'; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'technical report';
+    const link = document.createElement('a'); link.href = 'https://arxiv.org/pdf/2612.11310'; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'technical report';
     message.append(link, '.'); root.replaceChildren(message); root.setAttribute('aria-busy', 'false'); root.dataset.galleryReady = 'false';
   });
 })();
